@@ -24,6 +24,7 @@ const STORAGE = 'aula-al-dia:works';
 const PUSH_ID = 'aula-al-dia:push-id';
 const LOCAL_ALERTS = 'aula-al-dia:local-alerts';
 const LOCAL_SENT = 'aula-al-dia:local-sent';
+const serverPush = document.documentElement.dataset.push === 'server' && 'PushManager' in window;
 const days = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const shortDate = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'short' });
 const fullDate = new Intl.DateTimeFormat('es-AR', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -212,7 +213,7 @@ async function checkLocalAlerts() {
     await registration.showNotification('Aula al Día', {
       body: 'Próxima entrega: ' + job.title,
       tag: job.id,
-      icon: '/icon.svg',
+      icon: new URL('icon.svg', registration.scope).href,
       data: { workId: job.id.split(':')[0] },
     });
     sent[job.id] = job.due;
@@ -238,8 +239,7 @@ function sync(disable = false) {
 }
 
 function supported() {
-  return window.isSecureContext && 'serviceWorker' in navigator &&
-    'PushManager' in window && 'Notification' in window;
+  return window.isSecureContext && 'serviceWorker' in navigator && 'Notification' in window;
 }
 
 function renderNotifications() {
@@ -248,9 +248,9 @@ function renderNotifications() {
 }
 
 async function prepareRegistration() {
-  await navigator.serviceWorker.register('/sw.js');
+  await navigator.serviceWorker.register('./sw.js');
   registration = await navigator.serviceWorker.ready;
-  subscription = await registration.pushManager.getSubscription();
+  if (serverPush) subscription = await registration.pushManager.getSubscription();
   renderNotifications();
 }
 
@@ -275,6 +275,11 @@ $('notifications').addEventListener('click', async () => {
         return;
       }
       if (!registration) await prepareRegistration();
+      if (!serverPush) {
+        localStorage.setItem(LOCAL_ALERTS, '1');
+        tell('Avisos activados mientras la app esté abierta.');
+        return;
+      }
       if (!subscription) {
         const response = await fetch('/api/push/key');
         if (!response.ok) throw new Error('No se encontró la clave de avisos');

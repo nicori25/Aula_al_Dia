@@ -69,7 +69,10 @@ const server = http.createServer(async (request, response) => {
     const asset = assets.get(pathname);
     if (!asset) return json(response, 404, { error: 'Página no encontrada' });
     response.writeHead(200, { 'Content-Type': asset.type, 'Cache-Control': 'no-cache' });
-    return response.end(asset.body);
+    const body = pathname === '/'
+      ? asset.body.toString().replace('data-push="local"', 'data-push="server"')
+      : asset.body;
+    return response.end(body);
   }
 
   if (pathname !== '/api/push' || request.method !== 'POST') {

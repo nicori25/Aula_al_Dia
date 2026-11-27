@@ -1,12 +1,12 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Aula al Día",
   "short_name": "Aula al Día",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#f6f4eb",
   "theme_color": "#176354",
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

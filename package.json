@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "web-push": "^4.0.0"
+  },
+  "name": "aula-al-dia",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

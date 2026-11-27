@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176354">
+  <title>Aula al Día · Mis trabajos</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="/"><span class="brand-icon" data-icon="book"></span>Aula al Día</a>
+      <span class="nav-current"><span data-icon="grid"></span> Mis trabajos</span>
+      <button type="button" class="button outline notify" id="notifications"><span data-icon="bell"></span><span id="notification-label">Activar avisos</span></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-label"><span data-icon="spark"></span> TU CARPETA DIGITAL</span>
+        <h1>Mis trabajos</h1>
+        <p>Organizá tus tareas y tené a mano cada fecha de entrega.</p>
+      </div>
+      <button type="button" class="button primary" id="add"><span data-icon="plus"></span> Nuevo trabajo</button>
+    </section>
+
+    <section class="agenda" aria-labelledby="agenda-title">
+      <div class="section-top">
+        <div class="title-group"><span class="section-icon yellow" data-icon="calendar"></span><div><h2 id="agenda-title">Fechas de la semana</h2><p id="week-range"></p></div></div>
+        <div class="week-controls" aria-label="Cambiar semana">
+          <button type="button" class="icon-button" id="prev-week" aria-label="Semana anterior" data-icon="left"></button>
+          <button type="button" class="icon-button" id="next-week" aria-label="Semana siguiente" data-icon="right"></button>
+        </div>
+      </div>
+      <div class="week" id="week"></div>
+    </section>
+
+    <div class="board-heading"><h2>Mis folios</h2><span id="total"></span></div>
+    <div class="board">
+      <section class="folder todo" aria-labelledby="todo-title">
+        <div class="folder-header"><span class="section-icon yellow" data-icon="folder"></span><h3 id="todo-title">Por hacer</h3><span class="count" id="todo-count"></span></div>
+        <div class="cards" id="todo-cards"></div>
+      </section>
+      <section class="folder ready" aria-labelledby="ready-title">
+        <div class="folder-header"><span class="section-icon mint" data-icon="check-circle"></span><h3 id="ready-title">Listo para entregar</h3><span class="count" id="ready-count"></span></div>
+        <div class="cards" id="ready-cards"></div>
+      </section>
+    </div>
+    <footer>Aula al Día <span>·</span> Tu carpeta escolar digital</footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="work-form">
+      <div class="section-top"><h2 id="editor-title">Nuevo trabajo</h2><button type="button" id="close-editor" class="icon-button" aria-label="Cerrar" data-icon="x"></button></div>
+      <label>Trabajo <input name="title" required maxlength="100" placeholder="Ej. Informe de taller"></label>
+      <label>Materia <input name="subject" required maxlength="50" placeholder="Ej. Taller"></label>
+      <div class="fields">
+        <label>Fecha de entrega <input type="date" name="date" required></label>
+        <label>Hora <input type="time" name="time" required value="08:00"></label>
+      </div>
+      <label>Recordatorio <select name="reminder"><option value="1440">1 día antes</option><option value="60">1 hora antes</option><option value="15">15 minutos antes</option><option value="">Sin recordatorio</option></select></label>
+      <label>Consigna o notas <textarea name="notes" maxlength="1000" rows="3" placeholder="Opcional"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="button danger" id="remove" hidden>Eliminar</button><button type="submit" class="button primary">Guardar trabajo</button></div>
+    </form>
+  </dialog>
+  <div id="status" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
